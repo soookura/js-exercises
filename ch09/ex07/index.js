@@ -36,26 +36,26 @@ export class LinkedList {
 /**
  * 要素のpush回数を記録するLinkedList
  */
-// export class InstrumentedLinkedList extends LinkedList {
-//   #pushCount = 0;
+export class InstrumentedLinkedList_old extends LinkedList {
+  #pushCount = 0;
 
-//   /**
-//    * 要素のpush操作が行われた回数
-//    */
-//   get pushCount() {
-//     return this.#pushCount;
-//   }
+  /**
+   * 要素のpush操作が行われた回数
+   */
+  get pushCount() {
+    return this.#pushCount;
+  }
 
-//   push(item) {
-//     super.push(item);
-//     this.#pushCount++;
-//   }
+  push(item) {
+    super.push(item);
+    this.#pushCount++;
+  }
 
-//   pushAll(...items) {
-//     super.pushAll(...items);
-//     this.#pushCount += items.length;
-//   }
-// }
+  pushAll(...items) {
+    super.pushAll(...items);
+    this.#pushCount += items.length;
+  }
+}
 
 // 上のpushAll()でカウントが二重になる理由
 // 例えば、インスタンスlistを作り、list.pushAll("A", "B")を実行する
@@ -65,7 +65,7 @@ export class LinkedList {
 // つまりInstrumentedLinkedListのpushメソッドを使用され、この中でもpushCountが1回増えるため、
 // itemsの要素数の2倍、カウントされることとになる。
 
-export class InstrumentedLinkedList {
+export class InstrumentedLinkedList_new {
   #pushCount = 0;
   #linkedList = new LinkedList();
 
