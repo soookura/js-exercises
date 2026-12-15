@@ -3,7 +3,7 @@
 const stats = require("./stats.cjs");
 const BitSet = require("./sets.cjs").BitSet;
 //モジュールを使ってコードを記述する。
-let s = new BitSet(100);
+let s = new BitSet(100); // 0〜100 の整数を入れられる空のセット
 s.insert(10);
 s.insert(20);
 s.insert(30);
