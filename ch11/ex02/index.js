@@ -1,6 +1,6 @@
 // f はオブジェクトを1つ引数に取る関数
 export function cache(f) {
-  const cachedMap = new WeakMap();
+  const cachedMap = new WeakMap(); // クロージャーの活用
   return function (obj) {
     if (cachedMap.has(obj)) {
       return cachedMap.get(obj);
